@@ -1,0 +1,9 @@
+{
+  "id": "P-100",
+  "total_centavos": 12345,
+  "moeda": "BRL",
+  "entrega": {
+    "cidade": "Cidade Exemplo",
+    "uf": "CE"
+  }
+}

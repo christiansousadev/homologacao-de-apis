@@ -1,0 +1,21 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "moeda": {
+      "type": "string",
+      "const": "BRL"
+    },
+    "total_centavos": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "moeda",
+    "total_centavos"
+  ]
+}

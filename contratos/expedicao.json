@@ -1,0 +1,29 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "entrega": {
+      "type": "object",
+      "properties": {
+        "cidade": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uf": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        }
+      },
+      "required": [
+        "cidade",
+        "uf"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "entrega"
+  ]
+}

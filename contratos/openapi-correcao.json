@@ -1,0 +1,93 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Pedidos do ERP · correcao",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/pedidos/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pedido encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "moeda": {
+                      "type": "string",
+                      "const": "BRL"
+                    },
+                    "total_centavos": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "entrega": {
+                      "type": "object",
+                      "properties": {
+                        "cidade": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "uf": {
+                          "type": "string",
+                          "pattern": "^[A-Z]{2}$"
+                        }
+                      },
+                      "required": [
+                        "cidade",
+                        "uf"
+                      ]
+                    },
+                    "total_formatado": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "moeda",
+                    "total_centavos",
+                    "entrega",
+                    "total_formatado"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Pedido inexistente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "erro"
+                  ],
+                  "properties": {
+                    "erro": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
